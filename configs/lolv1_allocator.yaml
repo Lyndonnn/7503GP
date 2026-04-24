@@ -1,0 +1,39 @@
+project:
+  name: drdd_stage_proto_lolv1_allocator
+
+data:
+  low_dir: ./data/lolv1/eval15/low
+  high_dir: ./data/lolv1/eval15/high
+  manifest_path:
+
+model:
+  checkpoint_path: ./checkpoints/rddm_lolv1/model-80.pt
+  image_size: 256
+  dim: 64
+  dim_mults: [1, 2, 4, 8]
+  channels: 3
+  timesteps: 1000
+  num_unet: 1
+  objective: auto_res_noise
+  test_res_or_noise: res_noise
+  alpha_res_to_0_or_1: 1.0
+  sum_scale: 1.0
+  condition: true
+  input_condition: false
+  input_condition_mask: false
+
+inference:
+  sampler_mode: allocator
+  baseline_sampling_timesteps: 5
+  device: auto
+  disable_stochastic_noise: false
+  skip_lpips: false
+  smoke_test: false
+  smoke_test_items: 2
+  seed: 0
+  budgets: [4, 6, 8, 10]
+  allocator_json: ./outputs/allocator/allocator_psnr.json
+
+paths:
+  output_root: ./outputs/results
+  allocator_json: ./outputs/allocator/allocator_psnr.json
